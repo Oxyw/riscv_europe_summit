@@ -1,0 +1,45 @@
+# LaTeX auxiliary files
+*.aux
+*.auxlock
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex
+*.synctex.gz
+*.synctex.gz(busy)
+*.synctex(busy)
+*.toc
+*.lof
+*.lot
+
+# Indexes and glossaries
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.glsdefs
+*.idx
+*.ilg
+*.ind
+*.ist
+
+# Beamer and other generated presentation files
+*.nav
+*.snm
+*.vrb
+
+# Other generated TeX outputs
+*.dvi
+*.ps
+*.xdv
+
+# Editor and OS noise
+*~
+.DS_Store

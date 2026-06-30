@@ -1,0 +1,251 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Journal Article
+% LaTeX Template
+% Version 2.1 (Jan 18, 2024)
+%
+% This template originates from:
+% https://www.LaTeXTemplates.com
+%
+% Author:
+% Vel (vel@latextemplates.com)
+%
+% License:
+% CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+%
+% NOTE: The bibliography needs to be compiled using the biber engine.
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[
+	a4paper, % Paper size, use either a4paper or letterpaper
+	10pt, % Default font size, can also use 11pt or 12pt, although this is not recommended
+	unnumberedsections, % Comment to enable section numbering
+	twoside, % Two side traditional mode where headers and footers change between odd and even pages, comment this option to make them fixed
+]{LTJournalArticle}
+
+\usepackage{verbatim}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+
+\addbibresource{bibliography.bib} % BibLaTeX bibliography file
+\renewcommand*{\bibfont}{\footnotesize}
+
+\runninghead{} % A shortened article title to appear in the running head, leave this command empty for no running head
+
+\footertext{\textit{RISC-V Summit Europe, Bologna, 8-12th June 2026}} % Text to appear in the footer, leave this command empty for no footer text
+
+\setcounter{page}{1} % The page number of the first page, set this to a higher number if the article is to be part of an issue or larger work
+
+%----------------------------------------------------------------------------------------
+%	TITLE SECTION
+%----------------------------------------------------------------------------------------
+
+\title{Revisiting x86-64 to RISC-V Binary Translation:\\A Hardware/Software Co-Design Path} % Article title, use manual lines breaks (\\) to beautify the layout
+
+% Authors are listed in a comma-separated list with superscript numbers indicating affiliations
+% \thanks{} is used for any text that should be placed in a footnote on the first page, such as the corresponding author's email, journal acceptance dates, a copyright/license notice, keywords, etc
+
+%%% 匿名
+\author{Xieyuan Wu and Zhangxi Tan\thanks{Corresponding author: \href{mailto:xtan@rioslab.org}{\tt xtan@rioslab.org}}}
+% \textsuperscript{1}
+
+%%% 匿名
+% Affiliations are output in the \date{} command
+\date{RISC-V International Open-Source Laboratory, Tsinghua University}
+% \footnotesize\textsuperscript{\textbf{1}}
+
+%%% 消除间隙
+%\date{\vspace{-9ex}}
+
+% Full-width abstract
+\renewcommand{\maketitlehookd}{%
+	\begin{abstract}
+        % RISC-V 提供了一个开放且可扩展的指令集架构 (ISA) 基础，但其在桌面和服务器环境中的应用仍然受到现有 x86-64 软件生态系统的限制。动态二进制转换 (DBT) 是一种实用的兼容层，然而将 CISC 风格的 x86-64 二进制文件转换为 RV64 时，通常会引入显著的动态指令数膨胀。
+        \noindent RISC-V provides an open and extensible ISA foundation, but its adoption in desktop and server environments remains limited by the existing x86-64 software ecosystem. Dynamic binary translation (DBT) is a practical compatibility layer, yet translating CISC-style x86-64 binaries to RV64 often introduces substantial dynamic instruction-count inflation.
+        % 由于执行时间取决于指令数、每时钟周期指令数 (CPI) 和周期时间，因此，在 CPI 和频率变化有限的情况下，减少转换后的指令数是提高 DBT 性能的必要前提。
+        %Since execution time is governed by instruction count, CPI, and cycle time,
+        Reducing translated instruction count is a necessary first-order condition for improving DBT performance when CPI and frequency changes are bounded.
+        % 本文提出了一种基于微操作的方法来分析和减少 x86-64 到 RV64 的转换开销。我们使用 x86 微操作作为源指令固有执行复杂度的参考。这使我们能够区分不可避免的 CISC 指令复杂度和跨 ISA 转换引入的额外语义补偿。基于此模型，我们估算了特定优化类别的乐观指令计数下界，并指出间接控制流解析是语义膨胀的主要来源。随后，我们提出了一种适用于 RISC-V 的轻量级跳转表缓存 (JTC) 扩展，并在 gem5 中对其进行了评估。一个 1024 项、4 路组相联的 JTC 在部分 SPECint 工作负载上实现了超过90%命中率，并将估计的执行周期减少了 6.0% 至 14.6%。
+        This paper presents a micro-op-guided methodology for analyzing and reducing x86-64-to-RV64 translation overhead. We use x86 micro-ops as a reference for source-instruction execution complexity. This separates unavoidable CISC instruction complexity from additional semantic compensation introduced by cross-ISA translation. The model lets us estimate optimistic instruction-count lower bounds for specific optimization classes and identify indirect control-flow resolution as a major source of semantic inflation. We then propose a lightweight Jump Table Cache (JTC) extension for RISC-V and evaluate it in gem5. A 1024-entry, 4-way JTC achieves over 90\% hit rates on most SPECint workloads and reduces estimated execution cycles by 6.0\%--14.6\%.
+	\end{abstract}
+        % RISC-V 正在迅速崛起为一种开放且可扩展的指令集架构 (ISA)，但由于 x86-64 软件生态系统的主导地位，其在桌面和服务器环境中的应用仍然受到限制。动态二进制转换 (DBT) 提供了一种无需源代码即可在 RISC-V 上执行传统 x86-64 二进制文件的实用机制，但纯软件的 DBT 通常会产生相当大的开销。在这项工作中，我们研究了一种软硬件协同设计的用户级 x64 到 RV64 转换方法。我们首先利用 SPEC CPU 2017 基准测试对运行时指令行为进行精细刻画，并提取代表性 x86 微架构上不同指令变体的微操作 (μ) 信息。通过将动态执行特征与 μ 级复杂度关联起来，我们引入了一个语义膨胀的定量模型。该模型通过忽略 CISC 指令固有的执行复杂度，揭示了跨指令集架构 (ISA) 转换所引入的语义鸿沟。该模型使我们能够系统地识别那些表现出不成比例膨胀的指令变体，并揭示这种膨胀的根本原因。基于这些见解，我们提出了针对性的硬件扩展来减轻转换开销。我们在基于 Box64 的原型系统中实现了所提出的方法，并通过基于 QEMU 的仿真对其进行了评估。实验结果表明，转换后的指令数量显著减少，这表明该方法能够切实有效地实现接近原生跨 ISA 的执行效率。
+        %RISC-V is rapidly emerging as an open and extensible ISA, yet its adoption in desktop and server environments remains constrained by the dominance of the x86-64 software ecosystem. Dynamic binary translation (DBT) provides a practical mechanism for executing legacy x86-64 binaries on RISC-V without source code, but purely software-based DBT often incurs substantial overhead. In this work, we investigate a hardware/software co-designed approach for user-level x64-to-RV64 translation. We begin with a fine-grained characterization of runtime instruction behavior from SPEC CPU 2017 benchmarks, and extract micro-operation ($\mu$op) information for different instruction variants on a representative x86 microarchitecture. By correlating dynamic execution profiles with $\mu$op-level complexity, we introduce a quantitative model of semantic inflation, which exposes the semantic gap introduced by cross-ISA translation by discounting the inherent execution complexity of CISC instructions. This model enables us to systematically identify instruction variants that exhibit disproportionate expansion and reveals the underlying causes of this bloat. Based on these insights, we propose targeted hardware extensions to mitigate translation overhead. We implement the proposed approach in a Box64-based prototype and evaluate it through QEMU-based simulation. Experimental results demonstrate a significant reduction in the number of translated instructions, indicating a practical path toward near-native cross-ISA execution efficiency.
+}
+
+%----------------------------------------------------------------------------------------
+
+\begin{document}
+
+\maketitle % Output the title section
+
+%----------------------------------------------------------------------------------------
+%	ARTICLE CONTENTS
+%----------------------------------------------------------------------------------------
+
+\section{Introduction}
+% 后摩尔时代的计算格局日益异构化，RISC-V 因其开放性和模块化特性而迅速崛起。然而，大规模部署新的指令集架构（ISA）从根本上受到软件生态系统锁定的限制：x86-64 仍然是商业关键型应用的主流平台，且源代码通常无法直接移植。因此，如何在 RISC-V 上高效执行传统的 x86-64 二进制文件是系统面临的一项核心挑战。
+%The post-Moore computing landscape is increasingly heterogeneous, with RISC-V gaining momentum due to its openness and modularity. However, large-scale deployment of new ISAs is fundamentally limited by software ecosystem lock-in: x86-64 remains the dominant platform for commercially critical applications, and source code is often unavailable for direct porting. Enabling efficient execution of legacy x86-64 binaries on RISC-V is therefore a central systems challenge.
+
+% 二进制转换（BT），尤其是动态二进制转换，无需重新编译即可实现跨 ISA 的兼容性。然而，由于指令编码、控制流和内存行为的语义差异，直接将 x86-64 转换为 RV64 会产生显著的开销。这些不匹配通常会导致指令扩展、额外的依赖项和更高的运行时成本。现有的优化主要依赖于启发式软件技术，缺乏量化转换效率低下的系统方法。
+%Binary translation (BT), especially dynamic binary translation, enables cross-ISA compatibility without recompilation. However, direct x86-64-to-RV64 translation incurs significant overhead due to semantic differences in instruction encoding, control flow, and memory behavior. These mismatches often lead to instruction expansion, additional dependencies, and increased runtime cost. Existing optimizations mainly rely on heuristic software techniques and lack a principled way to quantify translation inefficiencies.
+
+% 本文提出了一种系统地识别翻译效率低下问题的方法，该方法通过比较翻译后的 RISC-V 指令数与在现代 x86 微架构上分解的微操作数（μops）来得出结果。这种比较将固有的执行复杂度与翻译引起的指令扩展区分开来，我们将后者形式化为语义膨胀。通过定量分析，我们识别出对性能影响最大的翻译瓶颈，并设计了一个紧耦合的软硬件协同解决方案，用于用户级 x86-64 到 RV64 的翻译，同时辅以轻量级的硬件扩展。
+%In this work, we introduce a methodology for systematically identifying translation inefficiencies by comparing the number of translated RISC-V instructions with the number of micro-operations ($\mu$ops) decomposed on a modern x86 microarchitecture. This comparison separates intrinsic execution complexity from translation-induced instruction expansion, which we formalize as semantic inflation.
+%By quantitative profiling, we identify the most performance-critical translation gaps and design a tightly coupled hardware/software co-designed solution for user-level x86-64-to-RV64 translation with lightweight hardware extensions.
+
+
+% 在 RISC-V 上高效运行现有的 x86-64 二进制文件对于软件生态系统的兼容性至关重要。诸如 Box64 之类的 DBT 系统无需源代码即可提供此功能，但其性能通常受限于生成的宿主机代码的质量。在 x86-64 到 RV64 的转换过程中，由于 RISC-V 缺少一些 x86 架构特性（包括条件标志、强内存顺序和 DBT 特有的控制流目标解析），一条客户机指令可能会展开成多条 RV64 指令。
+Efficiently running existing x86-64 binaries on RISC-V is important for software ecosystem compatibility. DBT systems such as Box64 provide this capability without requiring source code, but their performance is often limited by the quality of generated host code. In x86-64 to RV64 translation, a single guest instruction may expand into multiple RV64 instructions because RISC-V lacks several x86 architectural features, including condition flags, strong memory ordering, and DBT-specific control-flow target resolution.
+
+% 然而，直接比较 x86-64 指令数和 RV64 指令数可能会产生误导。现代 x86 处理器内部会将 CISC 指令分解为微操作（$\mu$ops），因此某些指令扩展反映的是源指令集架构（ISA）的固有复杂性，而非直接业务转换（DBT）的效率低下。更重要的信号是当 x86 指令变体的 $\mu$op 数量较少，但扩展后却生成较长的 RV64 指令序列时。这种情况表明，跨 ISA 不匹配导致了语义补偿开销。
+A direct comparison between x86-64 instruction count and RV64 instruction count, however, can be misleading. Modern x86 processors internally decompose CISC instructions into micro-ops ($\mu$ops), so some instruction inflation reflects the intrinsic complexity of the source ISA rather than inefficiency in DBT. The more important signal is when an x86 instruction variant has a small $\mu$op count but expands into a long RV64 sequence. Such cases indicate semantic compensation overhead caused by cross-ISA mismatch.
+
+% 本文做出三项贡献。首先，我们提出了一种细粒度的性能分析方法，该方法关联了动态 x86-64 指令变体、x86 μ 操作数和动态执行的 RV64 指令。其次，我们利用这种关联性来估计针对特定优化的理论指令数下界。第三，基于此分析，我们提出并评估了一种 RISC-V 跳转表缓存 (JTC) 扩展，该扩展可以降低间接控制流转换开销。
+This work makes three contributions. First, we present a fine-grained profiling methodology that correlates dynamic x86-64 instruction variants, x86 $\mu$op counts, and dynamically executed RV64 instructions. Second, we use this correlation to estimate theoretical instruction-count lower bounds for specific optimizations. Third, guided by this analysis, we propose and evaluate a RISC-V Jump Table Cache (JTC) extension that reduces indirect control-flow translation overhead.
+
+%------------------------------------------------
+
+\section{Methodology}
+
+% 程序在给定处理器上的执行时间可以用性能铁律来描述：$T_{CPU} = IC \times CPI \times T_{cycle}$，其中 $IC$ 表示指令计数，$CPI$ 表示每指令的周期数，$T_{cycle}$ 表示时钟周期时间。这三个组成部分通常相互依赖；然而，许多潜在的优化可以显著提高其中一个组成部分的性能，同时对其他组成部分的影响很小或可预测。
+The execution time of a program can be described by the Iron Law~\cite{bible}: $T_{CPU}=IC\times CPI\times T_{cycle}$.
+% 在 x86-64 到 RV64 的 DBT 转换中，语义不匹配通常首先表现为动态指令计数膨胀。因此，我们首先将转换后的指令计数作为优化目标，然后再检查 CPI 开销是否抵消了指令计数的减少。 
+In x86-64 to RV64 DBT, semantic mismatches often appear first as dynamic instruction-count inflation. We therefore use translated instruction count as a first-order optimization target, while later checking whether CPI overheads offset the reduction.
+% 在 x86-64 到 RV64 DBT 中，如果动态指令数降不下来，在固定频率且 CPI 变化有限的前提下，执行时间通常很难显著下降。因此，执行的翻译指令数量可以作为翻译开销的一个自然且可观察的指标。
+
+
+
+% 在 CISC 到 RISC 的二进制翻译中，源架构和目标架构之间的语义不匹配通常表现为生成指令数量的增加，从而导致执行开销。因此，执行的翻译指令数量可以作为翻译开销的一个自然且可观察的指标。
+%In the context of CISC-to-RISC binary translation, semantic mismatches between the source and target architectures often manifest as an increase in the number of generated instructions and thus contribute to execution overhead. Therefore, the number of executed translated instructions serves as a natural and observable proxy for translation overhead.
+
+% 现代x86处理器（Intel、AMD等）通常包含一个CISC to RISC translation front-end，在decode阶段将CISC风格variable-length的x86指令转换为RISC风格fixed-length的micro-operations(uops)，因为 RISC 流水线比 CISC 流水线更高效
+%Modern x86 processors generally incorporate a CISC-to-RISC translation front-end that decodes variable-length x86 instructions into sequences of fixed-length $\mu$ops. These $\mu$ops constitute the internal execution representation and are scheduled onto a RISC-like out-of-order backend.
+% uop的数量代表了该x64指令的执行复杂程度。为了更深入地理解指令膨胀的根源，我们对比分析了x86-64指令到uop的翻译情况与x86-64指令到RISC-V指令的翻译情况。通过对比这两种翻译路径的指令扩展情况，我们可以区分固有的执行复杂度和语义补偿开销。
+%The number of generated $\mu$ops therefore serves as a microarchitectural proxy for the execution complexity of a given x86-64 instruction.
+
+% 为了更深入地了解二进制翻译过程中指令膨胀的根本原因，我们对两种翻译路径进行了对比研究：(1) 由现代 x86 微架构将 x86-64 指令分解为 μ 操作；(2) 由 Box64 JIT 后端将 x86-64 指令翻译成 RV64 指令。通过比较生成的 μ 操作和翻译后的 RV64 指令，我们可以区分固有的执行复杂度和额外的语义不匹配。
+%To gain a deeper understanding of the root causes of instruction inflation in the binary translation process, we conduct a comparative study of two translation pathways:(1) x86-64 instructions decomposed into $\mu$ops by a modern x86 microarchitecture, and (2) x86-64 instructions translated into RV64 instructions by the Box64 JIT backend.
+%By comparing generated $\mu$ops with translated RV64 instructions, we can distinguish between the intrinsic execution complexity and the additional semantic mismatches.
+
+%\subsection{Instruction Profiling}
+% 为了进行细粒度的架构分析，我们使用 Intel Pin 工具对 SPEC CPU 2017 基准测试套件中编译的 x86-64 二进制文件进行动态二进制插桩。我们将指令变体定义为四个正交维度的组合：指令类别、操作数类型、操作数宽度和内存寻址模式。这种粒度的指令分类使我们能够准确地捕捉其运行时频率分布，并为后续的软硬件协同设计优化提供精确且可操作的指导。
+%To conduct a fine-grained architectural analysis, we use the Intel Pin tool to perform dynamic binary instrumentation on the compiled x86-64 binaries from the SPEC CPU 2017 benchmark suite. We define an instruction variant as a combination of four orthogonal dimensions: instruction category, operand type, operand width, and memory addressing mode. %Categorizing instructions at this granularity allows us to accurately capture their runtime frequency distribution and provides precise, actionable guidance for our subsequent hw/sw co-design optimizations.
+
+% 我们选择 Intel Ice Lake 作为 μ 操作分析的基准微架构，因为它设计现代且拥有详细的公开数据。所需的 μ 操作信息来自两个广泛使用的公共存储库：Agner Fog 的指令表（参见文献[instructiontables]）和 uops.info 数据库（参见文献[uops]）。
+%We select Intel Ice Lake as the baseline microarchitecture for $\mu$op analysis due to its modern design and availability of detailed public data. The required $\mu$op information is obtained from two widely used public repositories: Agner Fog's instruction tables~\cite{instructiontables} and the uops.info database~\cite{uops}.
+
+\subsection{Profiling Translated Execution}
+% 我们对运行在基于 Box64 的 x86-64 到 RV64 转换栈上的 SPEC CPU 2017 工作负载进行了性能分析。分析流程收集三种信息。
+We profile SPEC CPU 2017 workloads on a Box64-based x86-64 to RV64 translation stack. Intel Pin tool collects native x86-64 dynamic frequencies at the instruction-variant level, where a variant combines opcode class, operand type, operand width, and addressing mode. A QEMU plugin records the executed RV64 instruction stream and attributes PCs to translated code, DBT runtime, or system libraries using the process memory map. Since steady-state execution is dominated by translated code, the generated RV64 stream is the main optimization target. Finally, each x86-64 variant is associated with a $\mu$op count from a representative x86 microarchitecture, used as a reference for source-side low-level work rather than a cycle-accurate RV64 performance predictor.
+
+
+\subsection{Micro-op-Based Semantic Inflation}
+%我们设计了一个数学模型对指令膨胀进行分解。
+We formalize semantic inflation by comparing executed RV64 instructions with an x86 $\mu$op reference. For a variant $v$, let $\widehat{n}_{rv}(v)$ be its average dynamically executed RV64 instructions per execution, and let $\mu(v)$ be its $\mu$op count. We define:
+  \[
+  \Delta_{dyn}(v)=\widehat{n}_{rv}(v)-\mu(v).
+  \]
+Large positive $\Delta_{dyn}(v)$ indicates RV64 expansion beyond the intrinsic complexity of the source instruction. To explain the cause, we classify emitted RV64 instructions into semantic atoms such as condition-code handling, sub-register normalization, memory ordering, control flow handling, and floating-point/vector semantics. This attribution links high-level ISA mismatch to concrete dynamic instruction overhead.
+
+\subsection{Estimating Optimization Lower Bounds}
+
+The same attribution can estimate an optimistic instruction-count lower bound for a target optimization. For optimization class $o$, let $R_o(i)$ be the dynamic RV64 cost attributed to the targeted semantic component at site $i$, and let $M_o(i)$ be the minimum residual cost after idealized support. We estimate:
+  \[
+  C^{LB}_{rv}(o)=
+  C_{rv}-\sum_i f(i)\cdot\max(R_o(i)-M_o(i),0).
+  \]
+This lower bound assumes only the targeted semantic overhead changes. Figure~\ref{fig:lower-bound} instantiates \texttt{x64\_uops} with Intel Ice Lake $\mu$op counts from public instruction tables~\cite{instructiontables} and uops.info~\cite{uops}, and reports \texttt{x64\_uops}, \texttt{rv\_original}, and \texttt{rv\_estimated}; the last combines three idealized optimizations: 32-bit zero-extension arithmetic, hardware-assisted control-flow handling, and SSE-semantics-guided hybrid translation that selects RVV or scalar-FP paths for SS/SD operations.
+We set $M_o(i)$ from the replacement sequence implied by each optimization, leaving unrelated semantic atoms unchanged so the estimate measures local semantic relief rather than a wholesale backend rewrite.
+
+
+\begin{comment}
+\paragraph{Denotation}
+We represent the instruction stream of an x86-64 program as $\mathcal{I} = \{I_1, I_2, ..., I_n\}$, where each $I_i$ denotes a static instruction instance (IP level).
+For each $i \in \mathcal{I}$, profiling provides:
+(i) its dynamic execution frequency $f(i)$,
+(ii) the total number of RV64 instructions executed as a consequence of $i$, denoted by $\widehat{N}_{\mathrm{exec}}(i)$,
+and (iii) the statically emitted RV64 instruction sequence $\mathcal{R}(i)$ with size $n_{\mathrm{emit}}(i) \equiv |\mathcal{R}(i)|$.
+
+%\paragraph{Variant-level dynamic semantic inflation}
+To systematically identify optimization opportunities, we aggregate dynamic costs at the instruction-variant level.
+Let $\mathcal{V}$ denote the set of x86-64 instruction variants.
+For each variant $v \in \mathcal{V}$, its execution frequency is:
+\begin{equation}
+    f(v)=\sum_{i \in \mathcal{I},\, v(i)=v} f(i),
+\end{equation}
+where $v(i)$ denotes the instruction variant of $i$, and its average dynamically executed RV64 cost is:
+\begin{equation}
+    \widehat{n}_{\mathrm{exec}}(v) = \frac{\sum_{i: v(i)=v} \widehat{N}_{\mathrm{exec}}(i)}{\sum_{i: v(i)=v} f(i)} = \frac{\widehat{N}_{\mathrm{exec}}(v)}{f(v)}.
+\end{equation}
+
+To eliminate the impact of execution complexity, the semantic inflation of varient $v$ is defined as:
+\begin{equation}
+    \Delta_{\mathrm{dyn}}(v) = \widehat{n}_{\mathrm{exec}}(v) - \mu(v),
+\end{equation}
+where $\mu(v)$ is the $\mu$op count of $v$ on a fixed source microarchitecture (e.g., Intel Ice Lake).
+\end{comment}
+
+  \begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.90\linewidth]{fig.png}
+    \caption{Instruction-count lower bound after combining the three idealized optimizations.}
+    \label{fig:lower-bound}
+  \end{figure}
+
+The lower-bound analysis identifies indirect control-flow handling as a promising co-design target. In Box64, indirect jumps and returns may require multi-level software jump-table lookup to resolve guest targets, producing many RV64 instructions for x86 control-flow operations with small $\mu$op counts in hot translated paths, making repeated lookup cost visible.
+
+\begin{comment}
+By applying this analytical formulation to quantify inflation and performing a semantic-level classification of the resulting costs, we identify the primary contributors to semantic instruction inflation: flag emulation, control-flow handling and partial register access (dominant in integer workloads), and scalar floating-point translation (dominant in floating-point workloads).
+
+We implement the following modifications in the simulator: (1) introducing dedicated 32-bit arithmetic extensions with zero-extension semantics; (2) employing a software-managed return address stack (RAS) together with a hardware-assisted jump-table to optimize control-flow handling; and (3) enabling safe scalarization of scalar floating-point operations (SS/SD) embedded in x64 SIMD instructions, supported by a hybrid backend translation strategy that selectively leverages both RVV and the scalar floating-point unit.
+
+We incorporate these architectural enhancements into our simulator-based prototype and the experimental results obtained are illustrated in the figure~\ref{fig:results}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{fig.png}
+    \caption{Translated Instruction Count Normalized to x86-64 µops (Baseline v.s. Optimized)}
+    \label{fig:results}
+\end{figure}
+
+\vspace{-1em}
+\paragraph{Macro-op fusion opportunity} 
+% 我们还发现了一些二进制翻译中的常见指令序列idioms，可以通过宏融合进行微架构级别的优化，而不必引入额外的新指令
+% 在翻译控制流指令时会查找jumptable，对于直接跳转，会通过 \verb|AUIPC+LD| 的指令组合从常量池获取对应地址；而对于间接跳转则会通过多个 \verb|LUI+ADDIW| 的组合进行多级跳转。
+% 通过计算，我们发现如果在微架构中fuse这两个idioms，可以在int负载上减少x%到x%的动态指令数目
+% We identify several instruction idioms in the translated code that can be optimized through macro-op fusion, without introducing new ISA extensions. 
+In particular, control-flow translation requires jump-table lookups to resolve target addresses. Direct branches typically use an \texttt{AUIPC + LD} sequence to load entries from the constant pool, while indirect branches rely on multiple \texttt{LUI + ADDIW} sequences to construct intermediate addresses during multi-level table traversal. Fusing these idioms at microarchitectural level reduces the dynamic instruction count by 4.6\% -- 17.5\% across SPECInt workloads.
+\end{comment}
+
+%------------------------------------------------
+
+\section{JTC Design and Evaluation}
+
+  We propose a Jump Table Cache (JTC) extension for RISC-V, a small set-associative cache for guest-target to native-code-cache mappings. The DBT runtime remains authoritative, while hardware accelerates common indirect transfers. \texttt{jtc.jalr} is exposed as an indirect control-flow operation, so the frontend branch predictor can recognize it and predict the native target; at execution, a JTC hit redirects to the cached native target, while a miss falls through to the existing software lookup sequence. \texttt{jtc.fill} and \texttt{jtc.invalid} update and invalidate mappings without exception-based miss handling, while preserving an explicit software fallback path.
+
+  We implement the software path in Box64 and model JTC in gem5 O3CPU as a functional unit in the issue/execute/writeback (IEW) stage. The model keeps per-hart set-associative state with configurable capacity, associativity, and latency, plus hit/miss/fill/invalidation counters, capturing both instruction-count changes and CPI effects.
+
+  \begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.90\linewidth]{jtc-cycle-1024-4.png}
+    \caption{Estimated execution cycles normalized to the baseline for a 1024-entry, 4-way JTC in gem5 O3CPU.}
+    \label{fig:jtc-cycles}
+  \end{figure}
+
+  Across SPECint workloads, a 1024-entry, 4-way JTC (about 12 KiB core storage) achieves hit rates above 93\% for most workloads and reduces executed translated RV64 instructions by 0.25$\times$--0.78$\times$ of the x86 $\mu$op count, excluding workloads with few indirect branches. Although lookup/update latency increases CPI by 0.84\%--8.98\%, the instruction-count reduction dominates, lowering estimated execution cycles by 6.0\%--14.6\%. This confirms that targeted RISC-V support can improve translated execution when it removes a high-inflation semantic bottleneck with bounded latency cost and modest storage overhead.
+
+
+%----------------------------------------------------------------------------------------
+%	 REFERENCES
+%----------------------------------------------------------------------------------------
+
+\printbibliography % Output the bibliography
+
+%----------------------------------------------------------------------------------------
+
+\end{document}

@@ -1,0 +1,1001 @@
+
+@online{bananapi,
+  title = {BananaPi BPI-F3},
+  url   = {https://docs.banana-pi.org/en/BPI-F3/BananaPi_BPI-F3}
+}
+
+@online{bananapi-perf,
+  title = {Perf Usage Note},
+  url   = {https://bianbu.spacemit.com/en/development/perf/#sampling-such-as-perf-record-for-cycles-or-instructions-event-are-invalid-on-x60}
+}
+
+@online{box86,
+  title  = {Box86: Linux Userspace x86 Emulator with a Twist},
+  author = {ptitSeb},
+  url    = {https://github.com/ptitSeb/box86}
+}
+
+@online{box64,
+  title  = {Box64: Linux Userspace x86-64 Emulator with a Twist},
+  author = {ptitSeb},
+  url    = {https://github.com/ptitSeb/box64}
+}
+
+@online{qemu,
+  title = {QEMU: A generic and open source machine emulator and virtualizer},
+  url   = {https://www.qemu.org/}
+}
+
+@online{felix86,
+  title = {felix86 - Run x86-64 programs on RISC-V Linux},
+  url   = {https://felix86.com/}
+}
+
+@online{rosetta2,
+  title  = {Rosetta 2 on a Mac with Apple silicon},
+  author = {Apple},
+  url    = {https://support.apple.com/guide/security/secebb113be1/web}
+}
+
+@online{prism,
+  titile = {How emulation works on Arm},
+  author = {Microsoft},
+  url    = {https://learn.microsoft.com/en-us/windows/arm/apps-on-arm-x86-emulation}
+}
+
+@online{intelBT,
+  title  = {Intel® Bridge Technology},
+  author = {Intel{\textregistered}},
+  url    = {https://www.intel.com/content/www/us/en/developer/topic-technology/bridge-technology.html}
+}
+
+@online{exagear,
+  title = {ExaGear},
+  url   = {https://www.exagear.wiki/index.php?title=About_ExaGear_products}
+}
+
+@online{exagear_hw,
+  title = {ExaGear Huawei},
+  url   = {https://www.exagear.wiki/index.php?title=ExaGear_Huawei(en)}
+}
+% https://www.hikunpeng.com/document/detail/en/kunpengdevps/ug-exagear/usermanual/kunpengexagear_06_0003.html
+@online{exagear_kp,
+  title = {ExaGear},
+  url   = {https://www.hikunpeng.com/developer/techArticles/20231115-1}
+}
+
+@online{rv8,
+  title  = {rv8: RISC-V simulator for x86-64},
+  author = {Michael Clark},
+  url    = {https://github.com/michaeljclark/rv8}
+}
+
+@online{ria-jit,
+  title = {Dynamic Binary Translation (RISC-V -> x86)},
+  url   = {https://github.com/ria-jit/ria-jit}
+}
+
+@online{fex,
+  title = {FEX-Emu: A fast linux usermode x86 and x86-64 emulator},
+  url   = {https://fex-emu.com/}
+}
+
+@online{tango,
+  title = {The Tango binary translation technology},
+  url   = {https://www.amanieusystems.com/}
+}
+
+//-------x86-64 instruction, ISA related-------
+@online{instructiontables,
+  title = {Instruction tables: Lists of instruction latencies, throughputs and micro-operation breakdowns for Intel, AMD and VIA CPUs},
+  url   = {https://www.agner.org/optimize/instruction\_tables.pdf}
+}
+@online{uops,
+  title = {uops.info},
+  url   = {https://uops.info/}
+}
+@inproceedings{uops.info,
+author = {Abel, Andreas and Reineke, Jan},
+title = {uops.info: Characterizing Latency, Throughput, and Port Usage of Instructions on Intel Microarchitectures},
+year = {2019},
+isbn = {9781450362405},
+url = {https://doi.org/10.1145/3297858.3304062},
+abstract = {Modern microarchitectures are some of the world's most complex man-made systems. As a consequence, it is increasingly difficult to predict, explain, let alone optimize the performance of software running on such microarchitectures. As a basis for performance predictions and optimizations, we would need faithful models of their behavior, which are, unfortunately, seldom available. In this paper, we present the design and implementation of a tool to construct faithful models of the latency, throughput, and port usage of x86 instructions. To this end, we first discuss common notions of instruction throughput and port usage, and introduce a more precise definition of latency that, in contrast to previous definitions, considers dependencies between different pairs of input and output operands. We then develop novel algorithms to infer the latency, throughput, and port usage based on automatically-generated microbenchmarks that are more accurate and precise than existing work. To facilitate the rapid construction of optimizing compilers and tools for performance prediction, the output of our tool is provided in a machine-readable format. We provide experimental results for processors of all generations of Intel's Core architecture, i.e., from Nehalem to Coffee Lake, and discuss various cases where the output of our tool differs considerably from prior work.},
+booktitle = {Proceedings of the Twenty-Fourth International Conference on Architectural Support for Programming Languages and Operating Systems},
+pages = {673–686},
+numpages = {14},
+keywords = {compilers, cpu, hardware performance counters, instructions, intel, latency, micro-ops, microarchitecture, microbenchmarks, microops, optimization, out-of-order execution, performance, performance analysis, performance prediction, pipeline, port usage, simulation, throughput, uops, uops.info, x86},
+series = {ASPLOS '19}
+}
+
+@article{bhandarkar1991performance,
+author = {Bhandarkar, Dileep and Clark, Douglas W.},
+title = {Performance from architecture: comparing a RISC and a CISC with similar hardware organization},
+year = {1991},
+issue_date = {Apr. 1991},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+volume = {25},
+number = {Special Issue},
+issn = {0163-5980},
+url = {https://doi.org/10.1145/106974.107003},
+journal = {SIGOPS Oper. Syst. Rev.},
+month = apr,
+pages = {310–319},
+numpages = {10}
+}
+
+@INPROCEEDINGS{hu2006approach,
+  author={Hu, S. and Kim, I. and Lipasti, M.H. and Smith, J.E.},
+  booktitle={The Twelfth International Symposium on High-Performance Computer Architecture, 2006.}, 
+  title={An approach for implementing efficient superscalar CISC processors}, 
+  year={2006},
+  volume={},
+  number={},
+  pages={41-52},
+  keywords={Instruction sets;Pipelines;Hardware;Software performance;Scheduling;Logic;Process design;Microarchitecture;Software quality;Virtual manufacturing},
+  doi={10.1109/HPCA.2006.1598111}
+}
+
+
+@INPROCEEDINGS{blem2013power,
+  author={Blem, Emily and Menon, Jaikrishnan and Sankaralingam, Karthikeyan},
+  booktitle={2013 IEEE 19th International Symposium on High Performance Computer Architecture (HPCA)}, 
+  title={Power struggles: Revisiting the RISC vs. CISC debate on contemporary ARM and x86 architectures}, 
+  year={2013},
+  volume={},
+  number={},
+  pages={1-12},
+  keywords={Abstracts;Reduced instruction set computing;Mobile communication;Servers},
+  doi={10.1109/HPCA.2013.6522302}
+}
+
+@article{blem2015isa,
+author = {Blem, Emily and Menon, Jaikrishnan and Vijayaraghavan, Thiruvengadam and Sankaralingam, Karthikeyan},
+title = {ISA Wars: Understanding the Relevance of ISA being RISC or CISC to Performance, Power, and Energy on Modern Architectures},
+year = {2015},
+issue_date = {March 2015},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+volume = {33},
+number = {1},
+issn = {0734-2071},
+url = {https://doi.org/10.1145/2699682},
+doi = {10.1145/2699682},
+abstract = {RISC versus CISC wars raged in the 1980s when chip area and processor design complexity were the primary constraints and desktops and servers exclusively dominated the computing landscape. Today, energy and power are the primary design constraints and the computing landscape is significantly different: Growth in tablets and smartphones running ARM (a RISC ISA) is surpassing that of desktops and laptops running x86 (a CISC ISA). Furthermore, the traditionally low-power ARM ISA is entering the high-performance server market, while the traditionally high-performance x86 ISA is entering the mobile low-power device market. Thus, the question of whether ISA plays an intrinsic role in performance or energy efficiency is becoming important again, and we seek to answer this question through a detailed measurement-based study on real hardware running real applications. We analyze measurements on seven platforms spanning three ISAs (MIPS, ARM, and x86) over workloads spanning mobile, desktop, and server computing. Our methodical investigation demonstrates the role of ISA in modern microprocessors’ performance and energy efficiency. We find that ARM, MIPS, and x86 processors are simply engineering design points optimized for different levels of performance, and there is nothing fundamentally more energy efficient in one ISA class or the other. The ISA being RISC or CISC seems irrelevant.},
+journal = {ACM Trans. Comput. Syst.},
+month = mar,
+articleno = {3},
+numpages = {34},
+keywords = {technology scaling, energy efficiency, Power}
+}
+
+//-------evaluation framework-------
+
+@online{spec,
+  title  = {SPEC CPU Benchmark Suites},
+  author = {SPEC\textsuperscript{TM}},
+  url    = {https://www.spec.org/cpu/}
+}
+
+@online{spec2017,
+  title  = {SPEC CPU{\textregistered} 2017 benchmark},
+  author = {SPEC{\texttrademark}},
+  url    = {https://www.spec.org/cpu2017/}
+}
+
+@inproceedings{bucek2018spec,
+  title     = {SPEC CPU2017: Next-generation compute benchmark},
+  author    = {Bucek, James and Lange, Klaus-Dieter and v. Kistowski, J{\'o}akim},
+  booktitle = {Companion of the 2018 ACM/SPEC International Conference on Performance Engineering},
+  pages     = {41--42},
+  year      = {2018}
+}
+
+@inproceedings{limaye2018workload,
+  author    = {Limaye, Ankur and Adegbija, Tosiron},
+  booktitle = {2018 IEEE International Symposium on Performance Analysis of Systems and Software (ISPASS)},
+  title     = {A Workload Characterization of the SPEC CPU2017 Benchmark Suite},
+  year      = {2018},
+  pages     = {149-158},
+  keywords  = {Benchmark testing;Hardware;Optimization;Microarchitecture;Program processors;Linux;Measurement;SPEC CPU2017;workload characterization;benchmarks;computer architecture;microprocessor optimization;performance analysis},
+  doi       = {10.1109/ISPASS.2018.00028}
+}
+
+@INPROCEEDINGS{panda2018wait,
+  author={Panda, Reena and Song, Shuang and Dean, Joseph and John, Lizy K.},
+  booktitle={2018 IEEE International Symposium on High Performance Computer Architecture (HPCA)}, 
+  title={Wait of a Decade: Did SPEC CPU 2017 Broaden the Performance Horizon?}, 
+  year={2018},
+  volume={},
+  number={},
+  pages={271-282},
+  keywords={Benchmark testing;C++ languages;Measurement;Industries;Principal component analysis;Redundancy;Stress;Performance Evaluation;SPEC CPU2017;Benchmark Redundancy Analysis},
+  doi={10.1109/HPCA.2018.00032}
+}
+
+@inproceedings{singh2019memory,
+author = {Singh, Sarabjeet and Awasthi, Manu},
+title = {Memory Centric Characterization and Analysis of SPEC CPU2017 Suite},
+year = {2019},
+isbn = {9781450362399},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3297663.3310311},
+doi = {10.1145/3297663.3310311},
+abstract = {In this paper, we provide a comprehensive, memory-centric characterization of the SPEC CPU2017 benchmark suite, using a number of mechanisms including dynamic binary instrumentation, measurements on native hardware using hardware performance counters and operating system based tools.We present a number of results including working set sizes, memory capacity consumption and memory bandwidth utilization of various workloads. Our experiments reveal that, on the x86_64 ISA, SPEC CPU2017 workloads execute a significant number of memory related instructions, with approximately 50\% of all dynamic instructions requiring memory accesses. We also show that there is a large variation in the memory footprint and bandwidth utilization profiles of the entire suite, with some benchmarks using as much as 16 GB of main memory and up to 2.3 GB/s of memory bandwidth.We perform instruction distribution analysis of the benchmark suite and find that the average instruction count for SPEC CPU2017 workloads is an order of magnitude higher than SPEC CPU2006 ones. In addition, we also find that FP benchmarks of the suite have higher compute requirements: on average, FP workloads execute three times the number of compute operations as compared to INT workloads.},
+booktitle = {Proceedings of the 2019 ACM/SPEC International Conference on Performance Engineering},
+pages = {285–292},
+numpages = {8},
+keywords = {spec cpu2017, performance analysis, memory characterization, benchmarks},
+location = {Mumbai, India},
+series = {ICPE '19}
+}
+
+@inproceedings{borin2009characterization,
+  title        = {Characterization of DBT overhead},
+  author       = {Borin, Edson and Wu, Youfeng},
+  booktitle    = {2009 IEEE International Symposium on Workload Characterization (IISWC)},
+  pages        = {178--187},
+  year         = {2009},
+  organization = {IEEE}
+}
+
+@online{perfdbt,
+  title = {perfdbt},
+  url   = {https://github.com/perfdbt/perfdbt}
+}
+
+@inproceedings{wu2020perfdbt,
+  title        = {Perfdbt: Efficient performance regression testing of dynamic binary translation},
+  author       = {Wu, Jin and Dong, Jian and Fang, Ruili and Wang, Wenwen and Zuo, Decheng},
+  booktitle    = {2020 IEEE 38th International Conference on Computer Design (ICCD)},
+  pages        = {389--392},
+  year         = {2020},
+  organization = {IEEE}
+}
+
+@online{btbench,
+  title  = {The BTBench Benchmark Suite},
+  author = {Xinyu Li},
+  url    = {https://github.com/rrwhx/btbench}
+}
+
+@inproceedings{li2024btbench,
+  title        = {BTBench: A Benchmark for Comprehensive Binary Translation Performance Evaluation},
+  author       = {Li, Xinyu and Lan, Yanzhi and Niu, Gen and Xue, Feng and Zhang, Fuxin},
+  booktitle    = {2024 IEEE International Symposium on Performance Analysis of Systems and Software (ISPASS)},
+  pages        = {36--47},
+  year         = {2024},
+  organization = {IEEE}
+}
+
+@article{xie2024instruction,
+  title     = {An Instruction Inflation Analyzing Framework for Dynamic Binary Translators},
+  author    = {Xie, Benyi and Yan, Yue and Yan, Chenghao and Tao, Sicheng and Zhang, Zhuangzhuang and Li, Xinyu and Lan, Yanzhi and Wu, Xiang and Liu, Tianyi and Zhang, Tingting and others},
+  journal   = {ACM Transactions on Architecture and Code Optimization},
+  volume    = {21},
+  number    = {2},
+  pages     = {1--25},
+  year      = {2024},
+  publisher = {ACM New York, NY}
+}
+
+//-------bt-------
+
+@inproceedings{cmelik1994shade,
+  title     = {Shade: A fast instruction-set simulator for execution profiling},
+  author    = {Cmelik, Bob and Keppel, David},
+  booktitle = {Proceedings of the 1994 ACM SIGMETRICS conference on Measurement and modeling of computer systems},
+  pages     = {128--137},
+  year      = {1994}
+}
+
+@article{chernoff1998fx,
+  title     = {FX! 32: A profile-directed binary translator},
+  author    = {Chernoff, Anton and Herdeg, Mark and Hookway, Ray and Reeve, Chris and Rubin, Norman and Tye, Tony and Yadavalli, S Bharadwaj and Yates, John},
+  journal   = {IEEE Micro},
+  volume    = {18},
+  number    = {02},
+  pages     = {56--64},
+  year      = {1998},
+  publisher = {IEEE Computer Society}
+}
+
+@article{cifuentes2000uqbt,
+  title     = {UQBT: Adaptable binary translation at low cost},
+  author    = {Cifuentes, Cristina and Van Emmerik, Mike},
+  journal   = {Computer},
+  volume    = {33},
+  number    = {3},
+  pages     = {60--66},
+  year      = {2000},
+  publisher = {IEEE}
+}
+
+@article{ung2000machine,
+  title     = {Machine-adaptable dynamic binary translation},
+  author    = {Ung, David and Cifuentes, Cristina},
+  journal   = {ACM Sigplan Notices},
+  volume    = {35},
+  number    = {7},
+  pages     = {41--51},
+  year      = {2000},
+  publisher = {ACM New York, NY, USA}
+}
+
+@article{zheng2000pa,
+  title     = {PA-RISC to IA-64: Transparent execution, no recompilation},
+  author    = {Zheng, Cindy and Thompson, Carol},
+  journal   = {Computer},
+  volume    = {33},
+  number    = {3},
+  pages     = {47--52},
+  year      = {2000},
+  publisher = {IEEE}
+}
+
+@inproceedings{scott2003retargetable,
+  title        = {Retargetable and reconfigurable software dynamic translation},
+  author       = {Scott, Kevin and Kumar, Naveen and Velusamy, Siva and Childers, Bruce and Davidson, Jack W and Soffa, Mary Lou},
+  booktitle    = {International Symposium on Code Generation and Optimization, 2003. CGO 2003.},
+  pages        = {36--47},
+  year         = {2003},
+  organization = {IEEE}
+}
+
+@inproceedings{dehnert2003transmeta,
+  title        = {The Transmeta Code Morphing/spl trade/Software: using speculation, recovery, and adaptive retranslation to address real-life challenges},
+  author       = {Dehnert, James C and Grant, Brian K and Banning, John P and Johnson, Richard and Kistler, Thomas and Klaiber, Alexander and Mattson, Jim},
+  booktitle    = {International Symposium on Code Generation and Optimization, 2003. CGO 2003.},
+  pages        = {15--24},
+  year         = {2003},
+  organization = {IEEE}
+}
+
+@inproceedings{bellard2005qemu,
+  title        = {QEMU, a fast and portable dynamic translator},
+  author       = {Bellard, Fabrice},
+  booktitle    = {USENIX annual technical conference, FREENIX Track},
+  volume       = {41},
+  number       = {46},
+  pages        = {10--5555},
+  year         = {2005},
+  organization = {California, USA}
+}
+
+@article{nethercote2007valgrind,
+  title     = {Valgrind: a framework for heavyweight dynamic binary instrumentation},
+  author    = {Nethercote, Nicholas and Seward, Julian},
+  journal   = {ACM Sigplan notices},
+  volume    = {42},
+  number    = {6},
+  pages     = {89--100},
+  year      = {2007},
+  publisher = {ACM New York, NY, USA}
+}
+
+@inproceedings{wang2007stardbt,
+  title        = {Stardbt: An efficient multi-platform dynamic binary translation system},
+  author       = {Wang, Cheng and Hu, Shiliang and Kim, Ho-seop and Nair, Sreekumar R and Breternitz, Mauricio and Ying, Zhiwei and Wu, Youfeng},
+  booktitle    = {Advances in Computer Systems Architecture: 12th Asia-Pacific Conference, ACSAC 2007, Seoul, Korea, August 23-25, 2007. Proceedings 12},
+  pages        = {4--15},
+  year         = {2007},
+  organization = {Springer}
+}
+
+@article{guan2011mtcrossbit,
+  title     = {MTCrossBit: A dynamic binary translation system based on multithreaded optimization},
+  author    = {Guan, HaiBing and Ma, RuHui and Yang, HongBo and Yang, YinDong and Liu, Liang and Chen, Ying},
+  journal   = {Science China Information Sciences},
+  volume    = {54},
+  pages     = {2064--2078},
+  year      = {2011},
+  publisher = {Springer}
+}
+
+@inproceedings{ottoni2011harmonia,
+  title     = {Harmonia: a transparent, efficient, and harmonious dynamic binary translator targeting the Intel{\textregistered} architecture},
+  author    = {Ottoni, Guilherme and Hartin, Thomas and Weaver, Christopher and Brandt, Jason and Kuttanna, Belliappa and Wang, Hong},
+  booktitle = {Proceedings of the 8th ACM International Conference on Computing Frontiers},
+  pages     = {1--10},
+  year      = {2011}
+}
+
+@inproceedings{ding2011pqemu,
+  title        = {PQEMU: A parallel system emulator based on QEMU},
+  author       = {Ding, Jiun-Hung and Chang, Po-Chun and Hsu, Wei-Chung and Chung, Yeh-Ching},
+  booktitle    = {2011 IEEE 17th International Conference on Parallel and Distributed Systems},
+  pages        = {276--283},
+  year         = {2011},
+  organization = {IEEE}
+}
+
+@inproceedings{wang2011coremu,
+  title     = {COREMU: a scalable and portable parallel full-system emulator},
+  author    = {Wang, Zhaoguo and Liu, Ran and Chen, Yufei and Wu, Xi and Chen, Haibo and Zhang, Weihua and Zang, Binyu},
+  booktitle = {Proceedings of the 16th ACM symposium on Principles and practice of parallel programming},
+  pages     = {213--222},
+  year      = {2011}
+}
+
+@inproceedings{hong2012hqemu,
+  title     = {HQEMU: a multi-threaded and retargetable dynamic binary translator on multicores},
+  author    = {Hong, Ding-Yong and Hsu, Chun-Chen and Yew, Pen-Chung and Wu, Jan-Jan and Hsu, Wei-Chung and Liu, Pangfeng and Wang, Chien-Min and Chung, Yeh-Ching},
+  booktitle = {Proceedings of the Tenth International Symposium on Code Generation and Optimization},
+  pages     = {104--113},
+  year      = {2012}
+}
+
+@inproceedings{shen2012llbt,
+  title     = {LLBT: an LLVM-based static binary translator},
+  author    = {Shen, Bor-Yeh and Chen, Jiunn-Yeu and Hsu, Wei-Chung and Yang, Wuu},
+  booktitle = {Proceedings of the 2012 international conference on Compilers, architectures and synthesis for embedded systems},
+  pages     = {51--60},
+  year      = {2012}
+}
+
+@article{guan2012sinof,
+  title     = {SINOF: A dynamic-static combined framework for dynamic binary translation},
+  author    = {Guan, Haibing and Zhu, Erzhou and Wang, Hongxi and Ma, Ruhui and Yang, Yindong and Wang, Bin},
+  journal   = {Journal of Systems Architecture},
+  volume    = {58},
+  number    = {8},
+  pages     = {305--317},
+  year      = {2012},
+  publisher = {Elsevier}
+}
+
+@inproceedings{zhang2015hermes,
+  title        = {Hermes: A fast cross-isa binary translator with post-optimization},
+  author       = {Zhang, Xiaochun and Guo, Qi and Chen, Yunji and Chen, Tianshi and Hu, Weiwu},
+  booktitle    = {2015 IEEE/ACM International Symposium on Code Generation and Optimization (CGO)},
+  pages        = {246--256},
+  year         = {2015},
+  organization = {IEEE}
+}
+
+@inproceedings{d2017low,
+  title     = {Low overhead dynamic binary translation on arm},
+  author    = {d'Antras, Amanieu and Gorgovan, Cosmin and Garside, Jim and Luj{\'a}n, Mikel},
+  booktitle = {Proceedings of the 38th ACM SIGPLAN Conference on Programming Language Design and Implementation},
+  pages     = {333--346},
+  year      = {2017}
+}
+
+@inproceedings{d2017hypermambo,
+  title     = {Hypermambo-x64: Using virtualization to support high-performance transparent binary translation},
+  author    = {d'Antras, Amanieu and Gorgovan, Cosmin and Garside, Jim and Goodacre, John and Luj{\'a}n, Mikel},
+  booktitle = {Proceedings of the 13th ACM SIGPLAN/SIGOPS International Conference on Virtual Execution Environments},
+  pages     = {228--241},
+  year      = {2017}
+}
+
+@inproceedings{clark2017rv8,
+  title     = {rv8: a high performance RISC-V to x86 binary translator},
+  author    = {Clark, Michael and Hoult, Bruce},
+  booktitle = {First Workshop on Computer Architecture Research with RISC-V (CARRV)},
+  year      = {2017}
+}
+
+@article{rokicki2018hybrid,
+  title     = {Hybrid-DBT: Hardware/software dynamic binary translation targeting VLIW},
+  author    = {Rokicki, Simon and Rohou, Erven and Derrien, Steven},
+  journal   = {IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems},
+  volume    = {38},
+  number    = {10},
+  pages     = {1872--1885},
+  year      = {2018},
+  publisher = {IEEE}
+}
+
+@article{spink2020retargetable,
+  title     = {A retargetable system-level DBT hypervisor},
+  author    = {Spink, Tom and Wagstaff, Harry and Franke, Bj{\"o}rn},
+  journal   = {ACM Transactions on Computer Systems (TOCS)},
+  volume    = {36},
+  number    = {4},
+  pages     = {1--24},
+  year      = {2020},
+  publisher = {ACM New York, NY, USA}
+}
+
+@inproceedings{zhao2020dqemu,
+  title     = {DQEMU: A scalable emulator with retargetable dbt on distributed platforms},
+  author    = {Zhao, Ziyi and Jiang, Zhang and Liu, Ximing and Gong, Xiaoli and Wang, Wenwen and Yew, Pen-Chung},
+  booktitle = {Proceedings of the 49th International Conference on Parallel Processing},
+  pages     = {1--11},
+  year      = {2020}
+}
+
+@online{instrew,
+  title  = {Instrew — LLVM-based Dynamic Binary Translation},
+  author = {Alexis Engelke},
+  url    = {https://github.com/aengelke/instrew}
+}
+
+@inproceedings{engelke2020instrew,
+  title     = {Instrew: Leveraging LLVM for high performance dynamic binary instrumentation},
+  author    = {Engelke, Alexis and Schulz, Martin},
+  booktitle = {Proceedings of the 16th ACM SIGPLAN/SIGOPS International Conference on Virtual Execution Environments},
+  pages     = {172--184},
+  year      = {2020}
+}
+
+@inproceedings{engelke2021efficient,
+  title     = {Efficient LLVM-based dynamic binary translation},
+  author    = {Engelke, Alexis and Okwieka, Dominik and Schulz, Martin},
+  booktitle = {Proceedings of the 17th ACM SIGPLAN/SIGOPS International Conference on Virtual Execution Environments},
+  pages     = {165--171},
+  year      = {2021}
+}
+
+@article{li2021enhancing,
+  title     = {Enhancing dynamic binary translation in mobile computing by leveraging polyhedral optimization},
+  author    = {Li, Mingliang and Pang, Jianmin and Yue, Feng and Liu, Fudong and Wang, Jun and Tan, Jie},
+  journal   = {Wireless Communications and Mobile Computing},
+  volume    = {2021},
+  number    = {1},
+  pages     = {6611867},
+  year      = {2021},
+  publisher = {Wiley Online Library}
+}
+
+@inproceedings{li2022crossdbt,
+  title        = {CrossDBT: an LLVM-based user-level dynamic binary translation emulator},
+  author       = {Li, Wei and Luo, Xiaohui and Zhang, Yiran and Meng, Qingkai and Ren, Fengyuan},
+  booktitle    = {European Conference on Parallel Processing},
+  pages        = {3--18},
+  year         = {2022},
+  organization = {Springer}
+}
+
+@inproceedings{lan2023last,
+  title        = {LAST: An Efficient In-place Static Binary Translator for RISC Architectures},
+  author       = {Lan, Yanzhi and Hu, Qi and Niu, Gen and Li, Xinyu and Wang, Liangpu and Zhang, Fuxin},
+  booktitle    = {International Conference on Algorithms and Architectures for Parallel Processing},
+  pages        = {235--254},
+  year         = {2023},
+  organization = {Springer}
+}
+
+//-------llvm-------
+
+@inproceedings{rocha2022lasagne,
+  title     = {Lasagne: a static binary translator for weak memory model architectures},
+  author    = {Rocha, Rodrigo CO and Sprokholt, Dennis and Fink, Martin and Gouicem, Redha and Spink, Tom and Chakraborty, Soham and Bhatotia, Pramod},
+  booktitle = {Proceedings of the 43rd ACM SIGPLAN International Conference on Programming Language Design and Implementation},
+  pages     = {888--902},
+  year      = {2022}
+}
+
+//-------bt optimization-------
+
+@techreport{scott2001low,
+  title       = {Low-overhead software dynamic translation},
+  author      = {Scott, Kevin and Davidson, Jack W and Skadron, Kevin},
+  year        = {2001},
+  institution = {Technical Report CS-2001-18, University of Virginia, Charlottesville}
+}
+
+@inproceedings{probst2002register,
+  title        = {Register liveness analysis for optimizing dynamic binary translation},
+  author       = {Probst, Mark and Krall, Andreas and Scholz, Bernhard},
+  booktitle    = {Ninth Working Conference on Reverse Engineering, 2002. Proceedings.},
+  pages        = {35--44},
+  year         = {2002},
+  organization = {IEEE}
+}
+
+@inproceedings{bansal2008binary,
+  title     = {Binary Translation Using Peephole Superoptimizers.},
+  author    = {Bansal, Sorav and Aiken, Alex},
+  booktitle = {OSDI},
+  volume    = {8},
+  pages     = {177--192},
+  year      = {2008}
+}
+
+@article{moore2009addressing,
+  title     = {Addressing the challenges of DBT for the ARM architecture},
+  author    = {Moore, Ryan W and Baiocchi, Jos{\'e} A and Childers, Bruce R and Davidson, Jack W and Hiser, Jason D},
+  journal   = {Acm sigplan notices},
+  volume    = {44},
+  number    = {7},
+  pages     = {147--156},
+  year      = {2009},
+  publisher = {ACM New York, NY, USA}
+}
+
+@article{jeffery2009using,
+  title   = {Using the LLVM compiler infrastructure for optimised, asynchronous dynamic translation in QEMU},
+  author  = {Jeffery, Andrew},
+  journal = {University of Adelaide Honors Thesis},
+  year    = {2009}
+}
+
+@inproceedings{li2009evaluation,
+  title        = {An evaluation of misaligned data access handling mechanisms in dynamic binary translation systems},
+  author       = {Li, Jianjun and Wu, Chenggang and Hsu, Wei-Chung},
+  booktitle    = {2009 International Symposium on Code Generation and Optimization},
+  pages        = {180--189},
+  year         = {2009},
+  organization = {IEEE}
+}
+
+@article{li2011efficient,
+  title     = {Efficient and effective misaligned data access handling in a dynamic binary translation system},
+  author    = {Li, Jianjun and Wu, Chenggang and Hsu, Wei-Chung},
+  journal   = {ACM Transactions on Architecture and Code Optimization (TACO)},
+  volume    = {8},
+  number    = {2},
+  pages     = {1--29},
+  year      = {2011},
+  publisher = {ACM New York, NY, USA}
+}
+
+@article{mittal2013efficient,
+  title     = {Efficient virtualization on embedded power architecture{\textregistered} platforms},
+  author    = {Mittal, Aashish and Bansal, Dushyant and Bansal, Sorav and Sethi, Varun},
+  journal   = {ACM SIGPLAN Notices},
+  volume    = {48},
+  number    = {4},
+  pages     = {445--458},
+  year      = {2013},
+  publisher = {ACM New York, NY, USA}
+}
+
+@article{liang2015register,
+  title   = {Register allocation for QEMU dynamic binary translation systems},
+  author  = {Liang, Yi and Shao, Yuanhua and Yang, Guowu and Wu, Jinzhao},
+  journal = {International Journal of Hybrid Information Technology},
+  volume  = {8},
+  number  = {2},
+  pages   = {199--210},
+  year    = {2015}
+}
+
+@inproceedings{wang2016general,
+  title     = {A General Persistent Code Caching Framework for Dynamic Binary Translation (DBT)},
+  author    = {Wang, Wenwen and Yew, Pen-Chung and Zhai, Antonia and McCamant, Stephen},
+  booktitle = {2016 USENIX Annual Technical Conference (USENIX ATC 16)},
+  pages     = {591--603},
+  year      = {2016}
+}
+
+@inproceedings{cota2017cross,
+  title        = {Cross-ISA machine emulation for multicores},
+  author       = {Cota, Emilio G and Bonzini, Paolo and Benn{\'e}e, Alex and Carloni, Luca P},
+  booktitle    = {2017 IEEE/ACM International Symposium on Code Generation and Optimization (CGO)},
+  pages        = {210--220},
+  year         = {2017},
+  organization = {IEEE}
+}
+
+@inproceedings{wang2017binary,
+  title        = {A binary translation backend registers allocation algorithm based on priority},
+  author       = {Wang, Jun and Pang, Jianmin and Fu, Liguo and Shan, Zheng and Yue, Feng and Zhang, Jiahao},
+  booktitle    = {International Conference on Geo-Spatial Knowledge and Intelligence},
+  pages        = {414--425},
+  year         = {2017},
+  organization = {Springer}
+}
+
+@article{wang2018improving,
+  title     = {Improving dynamically-generated code performance on dynamic binary translators},
+  author    = {Wang, Wenwen and Wu, Jiacheng and Gong, Xiaoli and Li, Tao and Yew, Pen-Chung},
+  journal   = {ACM SIGPLAN Notices},
+  volume    = {53},
+  number    = {3},
+  pages     = {17--30},
+  year      = {2018},
+  publisher = {ACM New York, NY, USA}
+}
+
+@article{kristien2020fast,
+  title     = {Fast and correct load-link/store-conditional instruction handling in DBT systems},
+  author    = {Kristien, Martin and Spink, Tom and Campbell, Brian and Sarkar, Susmit and Stark, Ian and Franke, Bj{\"o}rn and B{\"o}hm, Igor and Topham, Nigel},
+  journal   = {IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems},
+  volume    = {39},
+  number    = {11},
+  pages     = {3544--3554},
+  year      = {2020},
+  publisher = {IEEE}
+}
+
+% based on box64
+@inproceedings{lin2023efficient,
+  title        = {Efficient Dynamic Binary Translation with Accumulative Persistent Code Caching},
+  author       = {Lin, Haoming and Dong, Yong and Chi, Wanqing and Wu, Zhenwei and Zeng, Hongqing},
+  booktitle    = {2022 IEEE 28th International Conference on Parallel and Distributed Systems (ICPADS)},
+  pages        = {458--466},
+  year         = {2023},
+  organization = {IEEE}
+}
+
+@article{li2023hardware,
+  title     = {A hardware non-invasive mapping method for condition bits in binary translation},
+  author    = {Li, Chunqiang and Liu, Zhiwei and Shang, Yunhai and He, Lenian and Yan, Xiaolang},
+  journal   = {Electronics},
+  volume    = {12},
+  number    = {14},
+  pages     = {3014},
+  year      = {2023},
+  publisher = {MDPI}
+}
+
+@inproceedings{spink2024accelerating,
+  title     = {Accelerating shared library execution in a DBT},
+  author    = {Spink, Tom and Franke, Bj{\"o}rn},
+  booktitle = {Proceedings of the 25th ACM SIGPLAN/SIGBED International Conference on Languages, Compilers, and Tools for Embedded Systems},
+  pages     = {1--11},
+  year      = {2024}
+}
+
+@article{li2024spc,
+  author   = {Li, Chunqiang and Liu, Zhiwei and Shang, Yunhai and He, Lenian and Yan, Xiaolang},
+  title    = {SPC-Indexed Indirect Branch Hardware Cache Redirecting Technique in Binary Translation},
+  journal  = {Journal of Circuits, Systems and Computers},
+  volume   = {33},
+  number   = {13},
+  pages    = {2450242},
+  year     = {2024},
+  doi      = {10.1142/S0218126624502426},
+  url      = {https://doi.org/10.1142/S0218126624502426}
+}
+
+
+@article{li2025tiaozhuan,
+  title     = {Tiaozhuan: A General and Efficient Indirect Branch Optimization for Binary Translation},
+  author    = {Li, Xinyu and Guo, Guangyao and Lan, Yanzhi and Xue, Feng and Han, Chenji and Niu, Gen and Zhang, Fuxin},
+  journal   = {ACM Transactions on Architecture and Code Optimization},
+  volume    = {22},
+  number    = {1},
+  pages     = {1--26},
+  year      = {2025},
+  publisher = {ACM New York, NY}
+}
+
+@article{JFYZ202310009,
+  author  = { 余子濠 and  陈璐 and  孙凝晖 and  包云岗 },
+  title   = {以RISC-V为目标的动态二进制翻译代码质量优化方法},
+  journal = {计算机研究与发展},
+  volume  = {60},
+  number  = {10},
+  pages   = {2322-2334},
+  year    = {2023},
+  issn    = {1000-1239}
+}
+
+@article{JFYZ202506011,
+  author  = { 赖远明 and  李亚龙 and  胡瀚之 and  谢梦瑶 and  王喆 and  武成岗 },
+  title   = {SIMD-to-RVV动态二进制翻译中的跨架构编程模型适配优化},
+  journal = {计算机研究与发展},
+  volume  = {62},
+  number  = {06},
+  pages   = {1469-1491},
+  year    = {2025},
+  issn    = {1000-1239}
+}
+
+//-------memory model-------
+
+@online{ssdtso,
+  title  = {RISC-V Ssdtso Fast-Track Specification},
+  author = {riscv},
+  url    = {https://github.com/riscv/riscv-ssdtso}
+}
+
+@article{adve1996shared,
+  title     = {Shared memory consistency models: A tutorial},
+  author    = {Adve, Sarita V and Gharachorloo, Kourosh},
+  journal   = {computer},
+  volume    = {29},
+  number    = {12},
+  pages     = {66--76},
+  year      = {1996},
+  publisher = {IEEE}
+}
+
+@inproceedings{gouicem2022risotto,
+  title     = {Risotto: A dynamic binary translator for weak memory model architectures},
+  author    = {Gouicem, Redha and Sprokholt, Dennis and Ruehl, Jasper and Rocha, Rodrigo CO and Spink, Tom and Chakraborty, Soham and Bhatotia, Pramod},
+  booktitle = {Proceedings of the 28th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 1},
+  pages     = {107--122},
+  year      = {2022}
+}
+
+@inproceedings{beck2023atomig,
+  title     = {AtoMig: automatically migrating millions lines of code from TSO to WMM},
+  author    = {Beck, Martin and Bhat, Koustubha and Stri{\v{c}}evi{\'c}, Lazar and Chen, Geng and Behrens, Diogo and Fu, Ming and Vafeiadis, Viktor and Chen, Haibo and H{\"a}rtig, Hermann},
+  booktitle = {Proceedings of the 28th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 2},
+  pages     = {61--73},
+  year      = {2023}
+}
+
+@inproceedings{gao2024crossmapping,
+author = {Chen Gao and Xiangwei Meng and Wei Li and Jinhui Lai and Yiran Zhang and Fengyuan Ren},
+title = {{CrossMapping}: Harmonizing Memory Consistency in {Cross-ISA} Binary Translation},
+booktitle = {2024 USENIX Annual Technical Conference (USENIX ATC 24)},
+year = {2024},
+isbn = {978-1-939133-41-0},
+address = {Santa Clara, CA},
+pages = {1013--1028},
+url = {https://www.usenix.org/conference/atc24/presentation/gao-chen},
+publisher = {USENIX Association},
+month = jul
+}
+
+//-------survey-------
+
+@article{altman2000welcome,
+  title     = {Welcome to the opportunities of binary translation},
+  author    = {Altman, Erik R and Kaeli, David and Sheffer, Yaron},
+  journal   = {Computer},
+  volume    = {33},
+  number    = {3},
+  pages     = {40--45},
+  year      = {2000},
+  publisher = {IEEE}
+}
+
+@article{dalakoti2022apple,
+  title   = {Apple m1 chip vs intel (x86)},
+  author  = {Dalakoti, V and Chakraborty, D},
+  journal = {EPRA International Journal of Research and Development (IJRD)},
+  volume  = {7},
+  number  = {5},
+  pages   = {207--211},
+  year    = {2022}
+}
+
+@inproceedings{zhang2023analysis,
+  title        = {Analysis and Research on BOX64’s Core Technologies for Cross-Architecture Software Migration},
+  author       = {Zhang, Jin and Shan, Zehu and Liu, Xiaodong and Wang, Wenzhu and Li, Zhuoheng and Peng, Long and Yu, Jie},
+  booktitle    = {2023 International Conference on Frontiers of Robotics and Software Engineering (FRSE)},
+  pages        = {412--418},
+  year         = {2023},
+  organization = {IEEE}
+}
+
+@article{RJXB202406006,
+  author  = { 谢汶兵 and  田雪 and  漆锋滨 and  武成岗 and  王俊 and  罗巧玲 },
+  title   = {二进制翻译技术综述},
+  journal = {软件学报},
+  volume  = {35},
+  number  = {06},
+  pages   = {2687-2723},
+  year    = {2024},
+  issn    = {1000-9825},
+  doi     = {10.13328/j.cnki.jos.007099}
+}
+
+@article{XXWX202504029,
+  author  = { 张义磊 and  杨佳宁 and  郭健美 and  黄波 },
+  title   = {二进制翻译研究综述},
+  journal = {小型微型计算机系统},
+  volume  = {46},
+  number  = {04},
+  pages   = {987-1002},
+  year    = {2025},
+  issn    = {1000-1220},
+  doi     = {10.20009/j.cnki.21-1106/TP.2024-0338}
+}
+
+@article{KXTS202410018,
+  author  = { 张锦 and  单泽虎 and  刘晓东 and  王文竹 and  余杰 and  彭龙 and  谢启友 },
+  title   = {动态二进制翻译技术综述},
+  journal = {计算机科学与探索},
+  volume  = {18},
+  number  = {10},
+  pages   = {2521-2550},
+  year    = {2024},
+  issn    = {1673-9418}
+}
+
+
+//-------lat-------
+
+@online{latx,
+  title  = {LATX (Loongson Architecture Translator for x86)},
+  author = {LAT opensource},
+  url    = {https://github.com/lat-opensource/lat}
+}
+
+@article{JFYZ202301002,
+  author  = { 胡伟武 and  汪文祥 and  吴瑞阳 and  王焕东 and  曾露 and  徐成华 and  高翔 and  张福新 },
+  title   = {龙芯指令系统架构技术},
+  journal = {计算机研究与发展},
+  volume  = {60},
+  number  = {01},
+  pages   = {2-16},
+  year    = {2023},
+  issn    = {1000-1239}
+}
+
+@inproceedings{hu2009efficient,
+  title        = {Efficient binary translation system with low hardware cost},
+  author       = {Hu, Weiwu and Liu, Qi and Wang, Jian and Cai, Songsong and Su, Menghao and Li, Xiaoyu},
+  booktitle    = {2009 IEEE International Conference on Computer Design},
+  pages        = {305--312},
+  year         = {2009},
+  organization = {IEEE}
+}
+
+//-------foundation-------
+
+@online{dynamorio,
+  title = {DynamoRIO},
+  url   = {https://dynamorio.org/}
+}
+
+@online{pin,
+  title  = {Pin - A Dynamic Binary Instrumentation Tool},
+  author = {Intel{\textregistered}},
+  url    = {https://www.intel.cn/content/www/cn/zh/developer/articles/tool/pin-a-dynamic-binary-instrumentation-tool.html}
+}
+
+@online{vtune,
+  title  = {Intel{\textregistered} VTune{\texttrademark} Profiler},
+  author = {Intel{\textregistered}},
+  url    = {https://www.intel.com/content/www/us/en/developer/tools/oneapi/vtune-profiler.html}
+}
+
+@online{x86-64,
+  title = {X86-64 Instruction Encoding},
+  url   = {https://wiki.osdev.org/X86-64_Instruction_Encoding}
+}
+
+@online{riscv-unprivileged,
+  title  = {The RISC-V Instruction Set Manual Volume I: Unprivileged Architecture},
+  author = {RISC-V Foundation},
+  url    = {https://riscv.github.io/riscv-isa-manual/snapshot/unprivileged/}
+}
+
+@book{bible,
+  author    = {Hennessy, John L. and Patterson, David A.},
+  title     = {Computer Architecture, Sixth Edition: A Quantitative Approach},
+  year      = {2017},
+  isbn      = {0128119055},
+  publisher = {Morgan Kaufmann Publishers Inc.},
+  edition   = {6th}
+}
+
+@article{adve1996shared,
+  title     = {Shared memory consistency models: A tutorial},
+  author    = {Adve, Sarita V and Gharachorloo, Kourosh},
+  journal   = {computer},
+  volume    = {29},
+  number    = {12},
+  pages     = {66--76},
+  year      = {1996},
+  publisher = {IEEE}
+}
+
+@inproceedings{devuyst2012execution,
+  title     = {Execution migration in a heterogeneous-ISA chip multiprocessor},
+  author    = {DeVuyst, Matthew and Venkat, Ashish and Tullsen, Dean M},
+  booktitle = {Proceedings of the seventeenth international conference on Architectural Support for Programming Languages and Operating Systems},
+  pages     = {261--272},
+  year      = {2012}
+}
+
+@inproceedings{mars2013whare,
+  title     = {Whare-map: heterogeneity in" homogeneous" warehouse-scale computers},
+  author    = {Mars, Jason and Tang, Lingjia},
+  booktitle = {Proceedings of the 40th annual international symposium on computer architecture},
+  pages     = {619--630},
+  year      = {2013}
+}
+
+@INPROCEEDINGS{yasin2014top,
+  author={Yasin, Ahmad},
+  booktitle={2014 IEEE International Symposium on Performance Analysis of Systems and Software (ISPASS)}, 
+  title={A Top-Down method for performance analysis and counters architecture}, 
+  year={2014},
+  volume={},
+  number={},
+  pages={35-44},
+  keywords={Pipelines;Radiation detectors;Out of order;Electric breakdown;Measurement;Bandwidth;Microarchitecture},
+  doi={10.1109/ISPASS.2014.6844459}
+}
